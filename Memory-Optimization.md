@@ -1,6 +1,3 @@
-# **Memory optimization**
-- - - -
-
 According to [this](https://hackaday.com/2015/03/18/how-to-directly-program-an-inexpensive-esp8266-wifi-module/) site, in our NodeMCU is _"**~80kB DRAM** (Data RAM), and **~35kB of high speed IRAM** (Instruction RAM)"_. Processor in ESP8266 uses a Harvard architecture. _"The IRAM is loaded at boot with whatever the user wants to keep on-processor, though the processor can run code directly off of the external flash at a lower speed"._
 
 _"The ESP8266 use onchip RAM and offchip Flash memory connected using a dedicated SPI interface. Both of these are very limited (when compared to systems than most application programmer use). The SDK and the Lua firmware already use the majority of this resource (the later build versions keep adding useful functionality, and unfortunately at an increased RAM and Flash cost)."_ [[source](https://nodemcu.readthedocs.io/en/master/en/lua-developer-faq/#how-is-coding-for-the-esp8266-different-to-standard-lua)]
