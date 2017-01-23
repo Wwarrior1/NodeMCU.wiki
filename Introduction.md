@@ -1,6 +1,3 @@
-# **Introduction**
-- - - -
-
 ### **1) What is ESP8266 and NodeMCU?**
 
 #### Official websites
