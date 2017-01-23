@@ -1,3 +1,6 @@
+# **Useful Codes**
+- - -
+
 ## **Useful Commands**
 
 ```
@@ -10,7 +13,7 @@ collectgarbage()
 
 ## **Useful codes**
 
-### Module templates
+### _Volatile Module_ templates
 
 ```
 local M, module = {}, ...
@@ -35,5 +38,20 @@ end
 ```
 
 Using: ```require("connector")(c)```
+
+### Memory cleanup
+
+Load some functions and **at the end** call ```init()``` !!! Otherwise our volatile modules won't work.
+Additionally there is a little improvement while assigning ```tmp``` to some function and then reassign it to ```nil```.
+```
+tmp = require("basic_compile").compileAllFiles()
+tmp = nil
+require("basic_compile").init()
+collectgarbage()
+```
+
+Command to LuaSrcDiet:
+
+```./LuaSrcDiet.lua --maximum --details --opt-srcequiv ../../Modules/api/init.lua -o ../../Modules/api/init_.lua```
 
 ###### *last updated: 2017-01-23*
