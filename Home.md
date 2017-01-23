@@ -19,5 +19,7 @@
     * How it connects with our code
     * How to optimize RAM and Flash memory
 
-3. [**MQTT client**](../MQTT)
+4. [**MQTT client**](../MQTT)
     * How to implement your own MQTT client
+
+5. [**Useful Codes**](../UsefulCodes)
