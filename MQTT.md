@@ -1,6 +1,3 @@
-## **How to get started with mqtt using this project** ##
-- - - -
-
 **In order for the mqtt client on the NodeMCU to work, you need to:**
 1. Include the 'mqtt' package in your NodeMCU firmware
 
