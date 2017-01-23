@@ -1,6 +1,3 @@
-# **Flashing firmware**
-- - - -
-
 **1. Install CP210x drivers**
 
 In order to flash anything to NodeMCU you need to connect it to your PC via USB interface. In order to communicate with the NodeMCU you have to install [**CP210x USB to UART**](https://www.silabs.com/products/mcu/pages/usbtouartbridgevcpdrivers.aspx)
