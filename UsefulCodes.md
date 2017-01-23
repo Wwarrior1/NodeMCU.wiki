@@ -13,7 +13,7 @@ collectgarbage()
 
 ## **Useful codes**
 
-* ### Module templates
+### Module templates
 
 ```
 local M, module = {}, ...
