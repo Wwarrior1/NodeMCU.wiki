@@ -3,8 +3,6 @@
 
 ### **1) What is ESP8266 and NodeMCU?**
 
-![NodeMCU_DEVKIT_1.0_1.png](https://bitbucket.org/repo/opLXAk/images/2919772304-NodeMCU_DEVKIT_1.0_1.png)
-
 #### Official websites
 * [Official NodeMCU web page](http://www.nodemcu.com/index_en.html) - a brief introduction to NodeMCU capabilities
 * [Official NodeMCU Documentation](https://nodemcu.readthedocs.io/en/master/) - main documentation reference for using NodeMCU 
