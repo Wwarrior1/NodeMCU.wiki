@@ -10,6 +10,36 @@ Size of RAM seems to be even quite good. However, it's **very very little** whil
 #### 1. **How memory is managed in NodeMCU** (optional)
 
 - If you want to learn how Lua events and callbacks work - read [this topic in documentation](https://nodemcu.readthedocs.io/en/master/en/lua-developer-faq/#esp8266-specifics), it's quite good explained how it's working "under the hood". However, it may be quite complicated and too long...
+    
+- In a nutshell...
+
+    - Under the **LUA API** (provided by NodeMCU) there is another **SDK API** (provided by ESP8266).
+    
+    - SDK API **provides own set of functions** (for declaring functions written i C) called "**Callbacks**" - just to associate tasks with specific hardware and timer events to queue pending events.
+    
+    - The registered **callback routines are invoked sequentially** with the associated C task running.
+    
+    - Example: ```tmr.alarm(id, interval, repeat, callback)```. This calls a function in the tmr library which registers a C function for this alarm using the SDK, and **when this C function is called then it invokes the Lua callback**.
+    
+    - Some libraries (net, tmr, wifi, ...) use the SDK **callback mechanism to bind Lua processing to individual events** (e.g. timer alarm). 
+    
+    - Non-Lua processing (e.g. network functions) will only take place once the current Lua has completed execution. So **any network calls should be viewed as an asynchronous requests**.
+    
+        - Uncorrect approach is e.g. if two socket:send() are alongside in code and the first has completed by the time the second is executed.
+        
+        - Correct approach: each socket:send() request simply queues the send operation for dispatch. Second request won't start to process until the Lua code returns from first C-function called by first query. Difficult? Nope - everything is done inside and we don't have to know how it is done. It's behaves as asynchronous _Active Object_ design-pattern. And under the hood it's not quite simple...
+        
+        - **Stacking up requests in a single Lua task function uses a lot of RAM** and can trigger a PANIC. It is even while requesting restart (```node.restart(); for i = 1, 20 do print("not quite yet -- ",i); end```).
+
+    - Callbacks (written in Lua) - are stored in the Lua registry.
+      
+        _"Note that we have identified a number of cases where library code does not correctly clean up Registry content when closing out an action, **leading to memory leaks**."_
+
+    - If registered Lua callback routines are invoked, they run to completion uninterrupted.
+    
+    - Therefore long-running functions can cause other system-functions and services to timeout and can cause the system to reboot.
+
+- See an [example in this section](https://nodemcu.readthedocs.io/en/master/en/lua-developer-faq/#so-how-does-the-sdk-event-tasking-system-work-in-lua). 
 
 #### 2. **How it connects with our code**
 
@@ -31,19 +61,15 @@ Size of RAM seems to be even quite good. However, it's **very very little** whil
 
 1. **Flash the newest firmware**
 
-    and ...
-
-2. **Choose only these modules you really need**
-
-    While flashing of course. Use [Cloud Build Service](https://nodemcu-build.com/).
+2. **Build and use firmware with only modules you really need**
 
 2. **Reduce size of compiled code**
 
-    Instead of ```dofile("file.lua")``` use ```node.compile("file.lua)``` and next ```require("file")``` which will firstly run compiled version of file ("file.lc").
+    Instead of ```dofile("file.lua")``` use ```node.compile("file.lua)``` and then ```require("file")``` which will firstly run compiled version of file ("file.lc").
 
 3. **Reduce flash footprint**
 
-    Use (LuaDrcDiet)[http://luaforge.net/projects/luasrcdiet/]** - to minimize file size.
+    Use [LuaDrcDiet](http://luaforge.net/projects/luasrcdiet/)** - to minimize file size.
 
 4. **Don't use debug information**
 
@@ -57,4 +83,9 @@ Size of RAM seems to be even quite good. However, it's **very very little** whil
     
 7.  **Use volatile modules**
     
-    Modules also can be reassinged to ```nil``` ...but **inside** of them. Read how to do it - at the bottom of [this paragraph](https://nodemcu.readthedocs.io/en/master/en/lua-developer-faq/#how-do-i-minimise-the-footprint-of-running-application).
+    Modules also can be reassigned to ```nil```, but **inside** of them. Read how to do it - at the bottom of [this paragraph](https://nodemcu.readthedocs.io/en/master/en/lua-developer-faq/#how-do-i-minimise-the-footprint-of-running-application).
+
+###Read more
+[Tip 1](https://primalcortex.wordpress.com/2015/01/07/esp8266-nodemcu-heap-limitations-and-a-small-hack-to-graph-heap-usage/)  |  [Tip 2](https://primalcortex.wordpress.com/2015/01/06/esp8266-nodemcu-firmware-and-some-heap-issues/)  |  [Tip 3](https://github.com/nodemcu/nodemcu-firmware/issues/194)  |  [Tip 4](https://github.com/nodemcu/nodemcu-firmware/issues/495)  |  [Tip 5](http://www.esp8266.com/viewtopic.php?f=32&t=4808)
+
+###### *last updated: 2017-01-23*
