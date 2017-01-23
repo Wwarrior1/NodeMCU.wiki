@@ -3,15 +3,13 @@
 
 ## **Useful Commands**
 
-```file.remove("init.lua")```
-
-```node.compile("info.lua")```
-
-```require("basic") == dofile("basic.lc")```
-
-```package.loaded['filename']=nil | only with require()```
-
-```collectgarbage()```
+```
+file.remove("init.lua")
+node.compile("info.lua")
+require("basic") == dofile("basic.lc")
+package.loaded['filename']=nil | only with require()
+collectgarbage()
+```
 
 ## **Useful codes**
 
