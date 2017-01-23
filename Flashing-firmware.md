@@ -13,8 +13,6 @@ _Stock NodeMCU has installed AT-command based firmware. To use LUA language (Nod
 
 You can use "NodeMCU Flasher" from [official github project](https://github.com/nodemcu/nodemcu-flasher). A polish instruction how to flash the new firmware for NodeMCU v0.9 can be found [Here](http://hobbyspace.pl/nodemcu-jak-wgrac-firmware/).
 
-![NodeMCU_flasher_1.png](https://bitbucket.org/repo/opLXAk/images/353290981-NodeMCU_flasher_1.png)
-
 **For NodeMCU v1.0**
 
 Don't use the "NodeMCU Flasher". Instead, you can select one of these:
@@ -23,9 +21,7 @@ Don't use the "NodeMCU Flasher". Instead, you can select one of these:
  
     _There are several ways to build firmware which are described [here](https://nodemcu.readthedocs.io/en/dev/en/build/)_
     
-    The best way, which I recommend, to build the firmware is to use [**Cloud Build Service**](https://nodemcu-build.com/). It is an online service that provides the firmware build by executing an online build and sending the result file via e-mail.
-
-    ![NodeMCU_cloud_firmware_1.png](https://bitbucket.org/repo/opLXAk/images/3676281392-NodeMCU_cloud_firmware_1.png)    
+    The best way, which I recommend, to build the firmware is to use [**Cloud Build Service**](https://nodemcu-build.com/). It is an online service that provides the firmware build by executing an online build and sending the result file via e-mail. 
 
     As firmware to our NodeMCU is updated from time to time on [NodeMCU official github project](https://github.com/nodemcu/nodemcu-firmware), there is a great solution to prepare the latest firmware. However, as you have to choose which modules to flash, you must learn a bit about each module.
 
