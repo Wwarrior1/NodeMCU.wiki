@@ -1,5 +1,4 @@
 # **Welcome to this NodeMCU project wiki page!** #
-- - - -
 
 ## **This wiki page is to provide information about how to use this project and references to documentation sites that may be of use upon starting with NodeMCU**
 1. [**Introduction to NodeMCU**](../Introduction)
