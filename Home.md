@@ -10,11 +10,11 @@
         * Useful sites
     * Choose your IDE
 
-2. [**Flashing firmware**](Flashing firmware)
+2. [**Flashing firmware**](Flashing-firmware)
     * Install CP210x drivers
     * Use NodeMCU dedicated firmware
 
-3. [**Memory Optimization**](Memory optimization)
+3. [**Memory Optimization**](Memory-optimization)
     * How memory is managed in NodeMCU
     * How it connects with our code
     * How to optimize RAM and Flash memory
